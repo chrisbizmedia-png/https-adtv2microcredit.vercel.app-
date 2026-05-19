@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "ChatSession": {
+      "title": "Chat Session",
+      "description": "Represents a conversation between two users about a marketplace item.",
+      "type": "object",
+      "properties": {
+        "participants": {
+          "type": "array",
+          "description": "Array of user UIDs involved in the chat."
+        },
+        "businessId": {
+          "type": "string",
+          "description": "The ID of the business this chat is about."
+        },
+        "lastMessage": {
+          "type": "string",
+          "description": "Preview of the last message sent."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the last message."
+        }
+      },
+      "required": ["participants", "businessId", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single message within a chat session.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "description": "UID of the sender."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Name of the sender at the time of sending."
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the message."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the message was sent."
+        }
+      },
+      "required": ["senderId", "senderName", "content", "timestamp"]
+    },
+    "MarketplaceTransaction": {
+      "title": "Marketplace Transaction",
+      "description": "A transaction initiated between members in the marketplace.",
+      "type": "object",
+      "properties": {
+        "buyerId": {
+          "type": "string"
+        },
+        "sellerId": {
+          "type": "string"
+        },
+        "buyerName": {
+          "type": "string"
+        },
+        "sellerName": {
+          "type": "string"
+        },
+        "businessName": {
+          "type": "string"
+        },
+        "productName": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed", "cancelled"]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["buyerId", "sellerId", "businessName", "amount", "status", "timestamp"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Basic user info linked to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "customerId": { "type": "string", "description": "Optional link to the AWAKE Customer ID." }
+      },
+      "required": ["displayName", "email"]
+    },
+    "CoreCustomer": {
+      "title": "Customer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "group": { "type": "string" },
+        "creditOfficer": { "type": "string" },
+        "admissionDate": { "type": "string" },
+        "loanBalance": { "type": "number" },
+        "savingsBalance": { "type": "number" },
+        "adasheBalance": { "type": "number" },
+        "loanCycle": { "type": "number" },
+        "totalLoansCollected": { "type": "number" }
+      }
+    },
+    "CoreTransaction": {
+      "title": "Transaction",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string" },
+        "date": { "type": "string" },
+        "details": { "type": "string" }
+      }
+    },
+    "AppConfig": {
+      "title": "App Configurations",
+      "type": "object",
+      "properties": {
+        "groups": { "type": "array" },
+        "officers": { "type": "array" }
+      }
+    }
+  },
+  "firestore": {
+    "/chats/{chatId}": {
+      "schema": "ChatSession",
+      "description": "Active chat sessions."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages inside a chat session."
+    },
+    "/marketplace_transactions/{txId}": {
+      "schema": "MarketplaceTransaction",
+      "description": "Purchase requests and transactions."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile records."
+    },
+    "/customers/{customerId}": {
+      "schema": "CoreCustomer",
+      "description": "Core AWAKE customer records."
+    },
+    "/transactions/{txId}": {
+      "schema": "CoreTransaction",
+      "description": "Financial ledger transactions."
+    },
+    "/config/global": {
+      "schema": "AppConfig",
+      "description": "Global settings like groups and officers."
+    }
+  }
+}

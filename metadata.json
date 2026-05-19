@@ -1,0 +1,6 @@
+{
+  "name": "ADTv2",
+  "description": "Microcredit services system for AWAKE, TEKAN Peace Desk. Manages business & agricultural loans, weekly savings, daily adashe contributions, withdrawal/refund registers, group disbursements, and comprehensive, editable customer profile dossiers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["Dashboard Analytics", "Loan Calculator", "Customer Ledger", "Daily Transactions", "Group Collections", "Customer Profile Card", "Data Backups"]
+}
